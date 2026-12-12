@@ -61,7 +61,7 @@ android {
         jniLibs {
             // Extract .so files to nativeLibraryDir: proot is exec'd from there.
             useLegacyPackaging = true
-            keepDebugSymbols += listOf("**/libproot.so", "**/libproot-loader.so")
+            keepDebugSymbols += listOf("**/libproot.so", "**/libproot-loader.so", "**/libuproot.so")
         }
     }
 
@@ -107,6 +107,20 @@ tasks.withType<Test>().configureEach {
 tasks.matching { it.name.matches(Regex("pre\\w*ReleaseBuild")) }.configureEach {
     val proot = file("src/main/jniLibs/arm64-v8a/libproot.so")
     doFirst { check(proot.exists()) { "$proot is missing; run scripts/fetch-proot.sh" } }
+    val uproot = file("src/main/jniLibs/arm64-v8a/libuproot.so")
+    doFirst { check(uproot.exists()) { "$uproot is missing; run scripts/fetch-uproot.sh" } }
+}
+
+tasks.matching { it.name.matches(Regex("pre\\w*(Debug|Release)Build")) }.configureEach {
+    val libs = file("src/main/jniLibs/arm64-v8a")
+    val script = rootProject.file("scripts/fetch-uproot.sh")
+    inputs.file(script)
+    doFirst {
+        if (!File(libs, "libuproot.so").exists()) return@doFirst
+        val now = MessageDigest.getInstance("SHA-256").digest(script.readBytes()).joinToString("") { "%02x".format(it) }
+        val built = File(libs, ".source-uproot").takeIf { it.isFile }?.readText()?.trim()
+        check(built == now) { "$libs/libuproot.so was built by an older scripts/fetch-uproot.sh; run it again" }
+    }
 }
 
 // Gitignored libraries don't follow a pull. CI lints a debug build without any.

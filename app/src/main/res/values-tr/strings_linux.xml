@@ -233,4 +233,9 @@
     <string name="link_paused">duraklatıldı. sen sürdürene kadar hiçbir cihaz buna ulaşamaz ve bu cihaz hiçbirini izlemez.</string>
     <string name="link_activity">etkinlik</string>
     <string name="link_activity_none">henüz yok</string>
+    <string name="linux_engine_title">linux motoru</string>
+    <string name="linux_engine_proot">varsayılan, en çok test edilen · bundan sonra başlatılan programlar için</string>
+    <string name="linux_engine_uproot">deneysel, ptrace’siz · bundan sonra başlatılan programlar için · önce anlık görüntü alın</string>
+    <string name="linux_engine_ksu">KernelSU root chroot etkinken kullanılmaz</string>
+    <string name="licenses_use_uproot">isteğe bağlı Linux sistemini ikinci motor olarak çalıştırır</string>
 </resources>

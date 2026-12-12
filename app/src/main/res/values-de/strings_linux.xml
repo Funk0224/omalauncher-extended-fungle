@@ -234,4 +234,9 @@
     <string name="link_paused">pausiert. kein gerät erreicht dieses und es folgt keinem, bis du fortsetzt.</string>
     <string name="link_activity">aktivität</string>
     <string name="link_activity_none">noch nichts</string>
+    <string name="linux_engine_title">linux-engine</string>
+    <string name="linux_engine_proot">standard, am besten getestet · für ab jetzt gestartete programme</string>
+    <string name="linux_engine_uproot">experimentell, ohne ptrace · für ab jetzt gestartete programme · vorher mit einem snapshot sichern</string>
+    <string name="linux_engine_ksu">wird nicht benutzt, solange der KernelSU-root-chroot aktiv ist</string>
+    <string name="licenses_use_uproot">führt das optionale Linux-system als zweite engine aus</string>
 </resources>

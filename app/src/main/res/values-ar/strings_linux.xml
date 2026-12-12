@@ -308,4 +308,9 @@
     <string name="link_paused">متوقف مؤقتا. لا يصل أي جهاز إلى هذا الجهاز ولا يتبع هو أي جهاز حتى تستأنف.</string>
     <string name="link_activity">النشاط</string>
     <string name="link_activity_none">لا شيء بعد</string>
+    <string name="linux_engine_title">محرك لينكس</string>
+    <string name="linux_engine_proot">الافتراضي والأكثر اختبارًا · للبرامج التي تبدأ من الآن</string>
+    <string name="linux_engine_uproot">تجريبي، بدون ptrace · للبرامج التي تبدأ من الآن · خذ لقطة احتياطية أولًا</string>
+    <string name="linux_engine_ksu">غير مستخدم أثناء تفعيل KernelSU root chroot</string>
+    <string name="licenses_use_uproot">يشغّل نظام لينكس الاختياري كمحرك ثانٍ</string>
 </resources>

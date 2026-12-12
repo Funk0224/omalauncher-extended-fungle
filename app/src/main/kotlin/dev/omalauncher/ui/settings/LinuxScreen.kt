@@ -37,6 +37,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import dev.omalauncher.linux.LinuxEngine
 import dev.omalauncher.Runtime
 import dev.omalauncher.R
 import dev.omalauncher.system.ScreenLock
@@ -159,8 +160,14 @@ private fun Installed(
     }
     Spacer(Modifier.height(8.dp))
     KsuChrootRow(runtime)
-    Spacer(Modifier.height(8.dp))
-    CpuPinningRow(runtime)
+    if (runtime.proot.uprootAvailable) {
+        Spacer(Modifier.height(8.dp))
+        EngineRow(runtime)
+    }
+    if (!runtime.proot.uprootAvailable || runtime.proot.engine == LinuxEngine.PROOT) {
+        Spacer(Modifier.height(8.dp))
+        CpuPinningRow(runtime)
+    }
     Spacer(Modifier.height(16.dp))
     val ask = remember { FocusRequester() }
     val cancel = remember { FocusRequester() }
@@ -310,6 +317,32 @@ private fun KsuChrootRow(runtime: Runtime) {
                     Modifier.passesKeys(),
                 ) {
                     runtime.style.update { it.with(Style.TERMINAL_USER_MODE, !userMode) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun EngineRow(runtime: Runtime) {
+    val proot = runtime.proot
+    val status =
+        when {
+            proot.ksuActive -> R.string.linux_engine_ksu
+            proot.engine == LinuxEngine.UPROOT -> R.string.linux_engine_uproot
+            else -> R.string.linux_engine_proot
+        }
+    Column(Modifier.card(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        BasicText(stringResource(R.string.linux_engine_title), style = Mono.copy(fontSize = TextSize.Item))
+        BasicText(stringResource(status), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (engine in LinuxEngine.entries) {
+                BracketAction(
+                    engine.label,
+                    if (engine == proot.engine) Palette.green else Palette.muted,
+                    Modifier.takesPassedKeys().passesKeys(),
+                ) {
+                    proot.changeEngine(engine)
                 }
             }
         }

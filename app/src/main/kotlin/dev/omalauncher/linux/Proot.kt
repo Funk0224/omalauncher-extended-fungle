@@ -51,6 +51,22 @@ class Proot(
         prefs.edit { putBoolean(CPU_PINNING, on) }
     }
 
+    val uprootAvailable = File(nativeDir, LinuxEngine.UPROOT.library).isFile
+
+    var engine by mutableStateOf(LinuxEngine.of(prefs.getString(LINUX_ENGINE, null)))
+        private set
+
+    private val activeEngine: LinuxEngine
+        get() = if (engine == LinuxEngine.UPROOT && uprootAvailable) LinuxEngine.UPROOT else LinuxEngine.PROOT
+
+    fun changeEngine(to: LinuxEngine) {
+        engine = to
+        prefs.edit {
+            putString(LINUX_ENGINE, to.id)
+            if (to == LinuxEngine.UPROOT) putBoolean(UPROOT_USED, true)
+        }
+    }
+
     private val chrootScript = File(filesDir, "enter_chroot.sh")
 
     var ksuChroot by mutableStateOf(prefs.getBoolean(KSU_CHROOT, false))
@@ -333,7 +349,9 @@ class Proot(
         dropUid: Boolean,
     ): List<String> {
         if (useKsu) return ksuCommand(script, dropUid)
-        return listOf(File(nativeDir, "libproot.so").path) +
+        val engine = activeEngine
+        val sharesLinks = engine == LinuxEngine.UPROOT || prefs.getBoolean(UPROOT_USED, false)
+        return listOf(File(nativeDir, engine.library).path) +
             (if (keepChildren) emptyList() else listOf("--kill-on-exit")) +
             listOf("--link2symlink", "-0", "-r", rootfs.path) +
             procShim.binds.flatMap { (guest, host) -> listOf("-b", "${host.path}:$guest") } +
@@ -344,6 +362,7 @@ class Proot(
                 "-b", "/sys/devices/system/cpu",
             ) + (if (cjkFont.isFile) listOf("-b", "${cjkFont.path}:$GUEST_CJK_FONT") else emptyList()) +
             binds.flatMap { (guest, host) -> listOf("-b", "${host.path}:$guest") } +
+            (if (sharesLinks) rootfsSelfBinds(rootfs) else emptyList()) +
             listOf(
                 "-w", GUEST_HOME,
                 "/usr/bin/env", "-i",
@@ -373,7 +392,7 @@ class Proot(
                 "SDL_VIDEODRIVER=wayland",
             ) + graphicsEnv +
             // Only once the library is there: the dynamic linker complains on every start about one it can't find.
-            (if (cpuPinning && fastLane.isFile) listOf("LD_PRELOAD=$FAST_LANE") else emptyList()) +
+            (if (engine == LinuxEngine.PROOT && cpuPinning && fastLane.isFile) listOf("LD_PRELOAD=$FAST_LANE") else emptyList()) +
             listOf("/bin/sh", "-c", script)
     }
 
@@ -385,13 +404,14 @@ class Proot(
      * processes are the only ones whose /proc entries we can read.
      */
     fun killAll() {
-        val proot = File(nativeDir, "libproot.so").path
+        val proot = File(nativeDir, LinuxEngine.PROOT.library).path
+        val uproot = File(nativeDir, LinuxEngine.UPROOT.library).path
         val loader = File(nativeDir, "libproot-loader.so").path
         for (dir in File("/proc").listFiles().orEmpty()) {
             val pid = dir.name.toIntOrNull() ?: continue
             val argv0 = runCatching { File(dir, "cmdline").readBytes().takeWhile { it != 0.toByte() }.toByteArray().decodeToString() }.getOrNull()
             val exe = runCatching { android.system.Os.readlink(File(dir, "exe").path) }.getOrNull()
-            if (argv0 == proot || exe == loader) runCatching { android.system.Os.kill(pid, android.system.OsConstants.SIGKILL) }
+            if (argv0 == proot || exe == loader || exe == uproot) runCatching { android.system.Os.kill(pid, android.system.OsConstants.SIGKILL) }
         }
         ksuUnmountAll()
     }
@@ -419,6 +439,8 @@ class Proot(
                     put("PATH", "/system/bin:/debug_ramdisk:/sbin:/data/adb/ksu/bin")
                     put("ANDROID_ROOT", "/system")
                     put("ANDROID_DATA", "/data")
+                } else if (activeEngine == LinuxEngine.UPROOT) {
+                    put("UPROOT_TMP_DIR", tmpDir.path)
                 } else {
                     put("PROOT_LOADER", File(nativeDir, "libproot-loader.so").path)
                     put("PROOT_TMP_DIR", tmpDir.path)
@@ -444,6 +466,10 @@ class Proot(
         private const val CPU_PINNING = "proot_cpu_pinning"
 
         private const val KSU_CHROOT = "ksu_chroot"
+
+        private const val LINUX_ENGINE = "linux_engine"
+
+        private const val UPROOT_USED = "uproot_used"
 
         const val GUEST_HOME = "/root"
 

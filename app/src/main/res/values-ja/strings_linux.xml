@@ -228,4 +228,9 @@
     <string name="link_paused">一時停止中。再開するまで、どのデバイスもこのデバイスに接続できず、このデバイスも他のデバイスに従いません。</string>
     <string name="link_activity">アクティビティ</string>
     <string name="link_activity_none">まだありません</string>
+    <string name="linux_engine_title">Linux エンジン</string>
+    <string name="linux_engine_proot">標準、最も実績あり · 今後起動するプログラムに適用</string>
+    <string name="linux_engine_uproot">実験的、ptrace 不使用 · 今後起動するプログラムに適用 · 先にスナップショットを作成してください</string>
+    <string name="linux_engine_ksu">KernelSU root chroot が有効な間は使用されません</string>
+    <string name="licenses_use_uproot">オプションの Linux システムを実行する第二のエンジン</string>
 </resources>

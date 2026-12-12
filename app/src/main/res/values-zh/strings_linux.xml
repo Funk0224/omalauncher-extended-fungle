@@ -229,4 +229,9 @@
     <string name="link_paused">已暂停。恢复之前，任何设备都无法访问此设备，它也不跟随任何设备。</string>
     <string name="link_activity">活动</string>
     <string name="link_activity_none">暂无</string>
+    <string name="linux_engine_title">Linux 引擎</string>
+    <string name="linux_engine_proot">默认，经过最多测试 · 对此后启动的程序生效</string>
+    <string name="linux_engine_uproot">实验性，不使用 ptrace · 对此后启动的程序生效 · 请先创建快照</string>
+    <string name="linux_engine_ksu">KernelSU root chroot 启用时不使用</string>
+    <string name="licenses_use_uproot">作为第二引擎运行可选的 Linux 系统</string>
 </resources>

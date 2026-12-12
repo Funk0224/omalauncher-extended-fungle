@@ -239,4 +239,9 @@
     <string name="link_paused">en pausa. ningún dispositivo llega a este y este no sigue a ninguno hasta que reanudes.</string>
     <string name="link_activity">actividad</string>
     <string name="link_activity_none">nada todavía</string>
+    <string name="linux_engine_title">motor de linux</string>
+    <string name="linux_engine_proot">predeterminado y el más probado · para programas iniciados desde ahora</string>
+    <string name="linux_engine_uproot">experimental, sin ptrace · para programas iniciados desde ahora · haz antes una instantánea</string>
+    <string name="linux_engine_ksu">no se usa mientras el chroot root de KernelSU está activo</string>
+    <string name="licenses_use_uproot">ejecuta el sistema Linux opcional, como segundo motor</string>
 </resources>

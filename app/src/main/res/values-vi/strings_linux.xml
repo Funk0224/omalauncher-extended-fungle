@@ -243,4 +243,9 @@
     <string name="link_paused">đang tạm dừng. không thiết bị nào truy cập được thiết bị này và nó không theo thiết bị nào cho đến khi bạn tiếp tục.</string>
     <string name="link_activity">hoạt động</string>
     <string name="link_activity_none">chưa có gì</string>
+    <string name="linux_engine_title">trình chạy linux</string>
+    <string name="linux_engine_proot">mặc định, được kiểm thử nhiều nhất · cho chương trình khởi chạy từ bây giờ</string>
+    <string name="linux_engine_uproot">thử nghiệm, không dùng ptrace · cho chương trình khởi chạy từ bây giờ · hãy tạo snapshot trước</string>
+    <string name="linux_engine_ksu">không được dùng khi KernelSU root chroot đang bật</string>
+    <string name="licenses_use_uproot">chạy hệ thống Linux tùy chọn, làm trình chạy thứ hai</string>
 </resources>

@@ -365,4 +365,9 @@
     <string name="link_paused">paused. no device reaches this one and it follows none until you resume.</string>
     <string name="link_activity">activity</string>
     <string name="link_activity_none">nothing yet</string>
+    <string name="linux_engine_title">linux engine</string>
+    <string name="linux_engine_proot">default, the most tested · for programs started from now on</string>
+    <string name="linux_engine_uproot">experimental, without ptrace · for programs started from now on · back up with a snapshot first</string>
+    <string name="linux_engine_ksu">not used while the KernelSU root chroot is active</string>
+    <string name="licenses_use_uproot">runs the optional Linux system, as the second engine</string>
 </resources>

@@ -70,6 +70,14 @@ private val COMPONENTS =
             source = "https://github.com/SimonSchubert/omalauncher/tree/main/patches/proot",
         ),
         Component(
+            "uProot",
+            R.string.licenses_use_uproot,
+            "mpl-2.0",
+            "Copyright (C) wahyuzero and uProot contributors. Release v0.3.3, unmodified.",
+            "https://github.com/wahyuzero/uproot",
+            source = "https://github.com/wahyuzero/uproot/tree/v0.3.3",
+        ),
+        Component(
             "talloc",
             R.string.licenses_use_talloc,
             "lgpl-3.0",

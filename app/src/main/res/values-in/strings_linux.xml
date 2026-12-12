@@ -229,4 +229,9 @@
     <string name="link_paused">dijeda. tidak ada perangkat yang bisa menjangkau perangkat ini dan perangkat ini tidak mengikuti yang lain sampai kamu melanjutkan.</string>
     <string name="link_activity">aktivitas</string>
     <string name="link_activity_none">belum ada</string>
+    <string name="linux_engine_title">mesin linux</string>
+    <string name="linux_engine_proot">bawaan, paling teruji · untuk program yang dijalankan mulai sekarang</string>
+    <string name="linux_engine_uproot">eksperimental, tanpa ptrace · untuk program yang dijalankan mulai sekarang · buat snapshot dulu</string>
+    <string name="linux_engine_ksu">tidak dipakai saat root chroot KernelSU aktif</string>
+    <string name="licenses_use_uproot">menjalankan sistem Linux opsional, sebagai mesin kedua</string>
 </resources>

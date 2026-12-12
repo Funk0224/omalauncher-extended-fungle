@@ -288,4 +288,9 @@
     <string name="link_paused">مکث شده. تا ادامه ندهید، هیچ دستگاهی به این دستگاه نمی‌رسد و این دستگاه هم از هیچ‌کدام پیروی نمی‌کند.</string>
     <string name="link_activity">فعالیت</string>
     <string name="link_activity_none">هنوز چیزی نیست</string>
+    <string name="linux_engine_title">موتور لینوکس</string>
+    <string name="linux_engine_proot">پیش‌فرض و آزموده‌ترین · برای برنامه‌هایی که از این پس اجرا می‌شوند</string>
+    <string name="linux_engine_uproot">آزمایشی، بدون ptrace · برای برنامه‌هایی که از این پس اجرا می‌شوند · ابتدا یک اسنپ‌شات بگیرید</string>
+    <string name="linux_engine_ksu">هنگام فعال بودن KernelSU root chroot استفاده نمی‌شود</string>
+    <string name="licenses_use_uproot">سیستم اختیاری لینوکس را به‌عنوان موتور دوم اجرا می‌کند</string>
 </resources>

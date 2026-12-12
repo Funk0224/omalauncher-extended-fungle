@@ -58,6 +58,9 @@ talloc (LGPL-3.0) and libandroid-shmem (BSD-3-Clause) from source; they are not 
 repository. The app lists every component it ships, with its license, under
 settings › licenses (`ui/settings/LicensesScreen.kt`, texts in `app/src/main/assets/licenses/`).
 
+`scripts/fetch-uproot.sh` builds a pinned, unmodified release of
+[uProot](https://github.com/wahyuzero/uproot) (MPL-2.0) from source.
+
 ## Google Play In-App Updates
 
 The `play` build, the one on Google Play, includes Google's

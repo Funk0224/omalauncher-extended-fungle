@@ -243,4 +243,9 @@
     <string name="link_paused">на паузі. жоден пристрій не дістанеться до цього, і він ні за ким не стежить, доки не відновиш.</string>
     <string name="link_activity">активність</string>
     <string name="link_activity_none">поки нічого</string>
+    <string name="linux_engine_title">рушій linux</string>
+    <string name="linux_engine_proot">типовий, найбільш перевірений · для програм, запущених відтепер</string>
+    <string name="linux_engine_uproot">експериментальний, без ptrace · для програм, запущених відтепер · спершу зробіть знімок</string>
+    <string name="linux_engine_ksu">не використовується, поки активний root chroot KernelSU</string>
+    <string name="licenses_use_uproot">запускає додаткову систему Linux як другий рушій</string>
 </resources>

@@ -41,6 +41,9 @@ jobs:
           ndk=$(sed -n 's/^NDK_VERSION=//p' scripts/fetch-proot.sh)
           [ -d "$ANDROID_HOME/ndk/$ndk" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk" >/dev/null
 
+      - name: Build uProot
+        run: scripts/fetch-uproot.sh
+
       - uses: actions/cache@v6
         with:
           path: |
